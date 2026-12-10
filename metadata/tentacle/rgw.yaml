@@ -3,109 +3,78 @@ regression:
     cloud:
       - ibmc
       - aws
+  # Temporary local list for custom-config-1 smoke (only the shortlisted 7).
   suites:
-    - name: "Tier-2 rgw test using s3cmd" # 406 mins, 55 secs
-      suite: suites/tentacle/rgw/tier-2_rgw_test_using_s3cmd.yaml
-      global-conf: conf/tentacle/rgw/tier-0_rgw.yaml
-    - name: "Tier2 RGW 3way MS" # 238 mins, 28 secs
-      suite: suites/tentacle/rgw/tier-2_rgw_3_way_multisite.yaml
-      global-conf: conf/tentacle/rgw/3-way-ms-ec-profile-2+2@4nodes.yaml
-    - name: "Tier-2 rgw ms archive resharding granular sync" # 409 mins, 40 secs
-      suite: suites/tentacle/rgw/tier-2_rgw_ms-archive_resharding_granular_sync.yaml
-      global-conf: conf/tentacle/rgw/rgw_ms_archive.yaml
-    - name: "Tier-2 RGW MS regression tests" # 193 mins, 8 secs
-      suite: suites/tentacle/rgw/tier-2_rgw_ms_regression_test.yaml
-      global-conf: conf/tentacle/rgw/rgw_multisite.yaml
-    - name: "Tier-2 rgw multisite scenarios" # 231 mins, 39 secs
-      suite: suites/tentacle/rgw/tier-2_rgw_multisite_scenarios.yaml
-      global-conf: conf/tentacle/rgw/rgw_multisite.yaml
-    - name: "Tier4 RGW regression tests" # 251 mins, 49 secs
-      suite: suites/tentacle/rgw/tier-4-rgw.yaml
-      global-conf: conf/tentacle/rgw/tier-0_rgw.yaml
-    - name: "Tier-2 RGW MS failover failback" # 160 mins, 20 secs
-      suite: suites/tentacle/rgw/tier-2_rgw_ms_failover_failback.yaml
-      global-conf: conf/tentacle/rgw/rgw_multisite.yaml
-    - name: "Tier-2 rgw test bucket notifications" # 110 mins, 7 secs
-      suite: suites/tentacle/rgw/tier-2_rgw_test_bucket_notifications.yaml
+    - name: "Tier-1 rgw"
+      suite: suites/tentacle/rgw/tier-1_rgw.yaml
       global-conf: conf/tentacle/rgw/tier-0_rgw.yaml
       inventory:
         ibmc:
-          rhel-9: conf/inventory/ibm-eu-rhel-9-latest-rgw.yaml
-          rhel-10: conf/inventory/ibm-eu-rhel-10-latest-rgw.yaml
+          rhel-9: conf/inventory/ibm-eu-rhel-9.2.yaml
       platform:
         - rhel-9
-        - rhel-10
-    - name: "Tier-2 rgw single site regression extended"
-      suite: suites/tentacle/rgw/tier-2_rgw_single_site_regression_extended.yaml
+      custom-config:
+        rgw_config_profile: custom-config-1
+    - name: "sanity rgw tests"
+      suite: suites/tentacle/rgw/sanity_rgw.yaml
       global-conf: conf/tentacle/rgw/tier-0_rgw.yaml
       inventory:
         ibmc:
-          rhel-9: conf/inventory/ibm-eu-rhel-9-latest-rgw.yaml
-          rhel-10: conf/inventory/ibm-eu-rhel-10-latest-rgw.yaml
+          rhel-9: conf/inventory/ibm-eu-rhel-9.2.yaml
       platform:
         - rhel-9
-        - rhel-10
-    - name: "Tier-2 RGW MS bucket notifications" # 175 mins, 36 secs
-      suite: suites/tentacle/rgw/tier-2_rgw_ms_test_bucket_notifications.yaml
-      global-conf: conf/tentacle/rgw/rgw_multisite.yaml
-      inventory:
-        ibmc:
-          rhel-9: conf/inventory/ibm-eu-rhel-9-latest-rgw.yaml
-          rhel-10: conf/inventory/ibm-eu-rhel-10-latest-rgw.yaml
-      platform:
-        - rhel-9
-        - rhel-10
-    - name: "Tier-3 archivezone colocated datazone" # 95 mins, 43 secs
-      suite: suites/tentacle/rgw/tier-3_archive_zone_colocate_data_zone.yaml
-      global-conf: conf/tentacle/rgw/tier-3_archive_zone_colocate_data_zone_conf.yaml
-    - name: "Tier-2 SSL RGW ecpool" # 111 mins, 34 secs
-      suite: suites/tentacle/rgw/tier-2_ssl_rgw_ecpool_test.yaml
-      global-conf: conf/tentacle/rgw/ec-profile-4+2-cluster.yaml
-      inventory:
-        ibmc:
-          rhel-9: conf/inventory/ibm-eu-rhel-9-latest-rgw.yaml
-          rhel-10: conf/inventory/ibm-eu-rhel-10-latest-rgw.yaml
-      platform:
-        - rhel-9
-        - rhel-10
-    - name: "Tier-2 RGW ms on 2+2@4nodes" # 150 mins, 40 secs
-      suite: suites/tentacle/rgw/tier-2_rgw_ms_with_haproxy_ec_22_4.yaml
-      global-conf: conf/tentacle/rgw/tier-2_rgw_ms_with_haproxy_conf_4node.yaml
-    - name: "Tier-2 rgw ms archive resharding" # 150 mins, 40 secs
-      suite: suites/tentacle/rgw/tier-1-extn_rgw_multisite-secondary-to-primary.yaml
-      global-conf: conf/tentacle/rgw/rgw_multisite.yaml
-      inventory:
-        ibmc:
-          rhel-9: conf/inventory/ibm-eu-rhel-9-latest-rgw.yaml
-          rhel-10: conf/inventory/ibm-eu-rhel-10-latest-rgw.yaml
-      platform:
-        - rhel-9
-        - rhel-10
-    - name: "Tier-2 RGW sanity with d3n enabled" # 105 mins, 13 secs
-      suite: suites/tentacle/rgw/tier-2_rgw_test_basic_sanity_with_d3n_enabled.yaml
-      global-conf: conf/tentacle/rgw/tier-0_rgw.yaml
-    - name: "Tier-2 RGW sts aswi" # 73 mins, 18 secs
+      custom-config:
+        rgw_config_profile: custom-config-1
+    - name: "Tier-2 RGW sts aswi"
       suite: suites/tentacle/rgw/tier-2_rgw_sts_aswi.yaml
       global-conf: conf/tentacle/rgw/tier-0_rgw.yaml
       inventory:
         ibmc:
-          rhel-9: conf/inventory/ibm-eu-rhel-9-latest-rgw.yaml
-          rhel-10: conf/inventory/ibm-eu-rhel-10-latest-rgw.yaml
+          rhel-9: conf/inventory/ibm-eu-rhel-9.2.yaml
       platform:
         - rhel-9
-        - rhel-10
-    - name: "Tier-1 RGW sw qat" # 39 mins, 37 secs
-      suite: suites/tentacle/rgw/tier-1_rgw_sw_qat.yaml
+      custom-config:
+        rgw_config_profile: custom-config-1
+    - name: "Tier-2 SSL RGW regression"
+      suite: suites/tentacle/rgw/tier-2_ssl_rgw_regression_test.yaml
       global-conf: conf/tentacle/rgw/tier-0_rgw.yaml
-    - name: "Tier-2 RGW conditional delete" # 54 mins, 37 secs
-      suite: suites/tentacle/rgw/tier-2_rgw_conditional_put_delete.yaml
+      inventory:
+        ibmc:
+          rhel-9: conf/inventory/ibm-eu-rhel-9.2.yaml
+      platform:
+        - rhel-9
+      custom-config:
+        rgw_config_profile: custom-config-1
+    - name: "Tier-2 rgw test using s3cmd"
+      suite: suites/tentacle/rgw/tier-2_rgw_test_using_s3cmd.yaml
       global-conf: conf/tentacle/rgw/tier-0_rgw.yaml
-    - name: "Tier-1 RGW SMB Basic ops" # 54 mins, 37 secs
-      suite: suites/tentacle/rgw/tier-1_rgw_smb.yaml
+      inventory:
+        ibmc:
+          rhel-9: conf/inventory/ibm-eu-rhel-9.2.yaml
+      platform:
+        - rhel-9
+      custom-config:
+        rgw_config_profile: custom-config-1
+    - name: "Tier-2 rgw single site regression"
+      suite: suites/tentacle/rgw/tier-2_rgw_single_site_regression.yaml
       global-conf: conf/tentacle/rgw/tier-0_rgw.yaml
-    - name: "Tier-2 RGW multisite sync status" # 60 mins, 8 secs
-      suite: suites/tentacle/rgw/tier-1_rgw_and_lc.yaml
+      inventory:
+        ibmc:
+          rhel-9: conf/inventory/ibm-eu-rhel-9.2.yaml
+      platform:
+        - rhel-9
+      custom-config:
+        rgw_config_profile: custom-config-1
+    - name: "Tier-2 rgw test lifecycle"
+      suite: suites/tentacle/rgw/tier-2_rgw_test_lifecycle.yaml
       global-conf: conf/tentacle/rgw/tier-0_rgw.yaml
+      inventory:
+        ibmc:
+          rhel-9: conf/inventory/ibm-eu-rhel-9.2.yaml
+      platform:
+        - rhel-9
+      custom-config:
+        rgw_config_profile: custom-config-1
 extended_regression:
   metadata:
     cloud:
